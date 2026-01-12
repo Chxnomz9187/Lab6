@@ -16,6 +16,11 @@ class Calculator:
     def power(self, num1, num2):
         return num1 ** num2
 
+    def root(self, num1, num2):
+        if num2 == 0:
+            raise Exception("Can not calculate")
+        return num1 ** (1/num2)
+
 
 calc = Calculator()
 
@@ -23,7 +28,7 @@ try:
     num1 = float(input("Input number 1 : "))
     num2 = float(input("Input number 2 : "))
 
-    print("+ , - , * , / , **")
+    print("+ , - , * , / , ** , root")
     choose = input("Please select : ")
 
     if choose == '+':
@@ -44,6 +49,10 @@ try:
 
     elif choose == '**':
         result = calc.power(num1, num2)
+        print(f"Result : {result}")
+
+    elif choose == 'root':
+        result = calc.root(num1, num2)
         print(f"Result : {result}")
 
     else:
