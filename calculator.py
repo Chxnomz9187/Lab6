@@ -13,6 +13,9 @@ class Calculator:
             print("Can not divide")
         return num1 / num2
 
+    def power(self, num1, num2):
+        return num1 ** num2
+
 
 calc = Calculator()
 
@@ -20,7 +23,7 @@ try:
     num1 = float(input("Input number 1 : "))
     num2 = float(input("Input number 2 : "))
 
-    print("+ , - , * , /")
+    print("+ , - , * , / , **")
     choose = input("Please select : ")
 
     if choose == '+':
@@ -37,6 +40,10 @@ try:
 
     elif choose == '/':
         result = calc.divide(num1, num2)
+        print(f"Result : {result}")
+
+    elif choose == '**':
+        result = calc.power(num1, num2)
         print(f"Result : {result}")
 
     else:
